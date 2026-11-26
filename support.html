@@ -16,6 +16,9 @@
   .divider { border-top: 1px solid #e5e5ea; margin: 40px 0; }
   footer { color: #8e8e93; font-size: 13px; text-align: center; margin-top: 60px; }
   .highlight { background: #f0f4ff; border-left: 3px solid #007aff; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+  .warn { background: #fff3f3; border-left: 3px solid #ff3b30; padding: 12px 16px; border-radius: 4px; margin: 16px 0; font-size: 14px; }
+  code { background: #f2f2f7; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .icp { color: #8e8e93; font-size: 12px; text-align: center; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -24,7 +27,7 @@
 
 <div class="highlight">
   💬 <strong>最快的方式</strong>：打开 Tempuro → 设置 → 反馈与支持 → 发送反馈<br>
-  📧 邮件：<em>support@tempuro.app</em>（临时）
+  📧 邮件：<a href="mailto:id3unx@gmail.com">id3unx@gmail.com</a>（工作日 48 小时内回复）
 </div>
 
 <h2>❓ 常见问题</h2>
@@ -33,13 +36,52 @@
 <p>Pro 包含：iCloud 跨设备同步、无限物品数量、高级分类自定义。</p>
 
 <h3>如何取消订阅？</h3>
-<p>在 iOS 设置 → Apple ID → 订阅 → Tempuro Pro → 取消。</p>
+<p>在 iOS 设置 → Apple ID → 订阅 → Tempuro Pro → 取消。取消后当前订阅周期结束前 Pro 功能继续可用。</p>
 
-<h3>数据备份在哪里？</h3>
-<p>所有数据本地存储在设备上。Pro 用户可通过 iCloud 自动同步。也可以在"设置 → 数据备份与同步"手动导出 JSON 备份。</p>
+<h3>数据存在哪里？卸载 App 会删掉吗？</h3>
+<p>所有数据默认本地存储在设备上。Pro 用户可通过 CloudKit 自动同步到自己的 iCloud 账户。<strong>卸载 App 会删除所有本地数据</strong>，但不会删除 iCloud 上已同步的副本。</p>
 
 <h3>支持 iPhone Duo 吗？</h3>
 <p>支持！Tempuro 适配了 iPhone Duo 的内外屏，在折叠状态下会自动调整布局。</p>
+
+<div class="divider"></div>
+
+<h2>🗑️ 如何删除我的数据？</h2>
+<ul>
+  <li><strong>删除单个物品</strong>：进入物品详情页，点左上角垃圾桶图标。</li>
+  <li><strong>清空所有数据</strong>：设置 → 重置 → 重置所有数据。这会删除所有物品、分类和位置，无法恢复。</li>
+  <li><strong>删除备份文件</strong>：在"文件"App 中找到 Tempuro 导出的 .tempurobackup 文件，手动删除。</li>
+  <li><strong>删除 iCloud 同步数据（Pro）</strong>：iOS 设置 → Apple ID → iCloud → 使用 CloudKit 的 App → Tempuro → 删除。</li>
+</ul>
+
+<h2>💾 备份格式说明</h2>
+<p>Tempuro 提供两种备份方式：</p>
+<ul>
+  <li><strong>JSON 备份（.tempurobackup）</strong>：包含所有物品完整数据，包括照片（base64 编码）、备注、存放位置和分类。单文件上限 200 MB。</li>
+  <li><strong>CSV 导出</strong>：适合导入到 Excel 或 Numbers，但不包含照片，只导出核心字段（名称、到期日、数量、分类、备注）。</li>
+</ul>
+
+<div class="warn">
+  ⚠️ <strong>安全提示</strong>：两种备份都是<strong>未加密明文</strong>。JSON 备份里有照片和具体存放位置，分享给他人前请确认对方可信。
+</div>
+
+<h2>🔐 我不小心拒绝了相机/照片/通知权限，怎么重新开启？</h2>
+<p>iOS 不会在 App 内再次弹窗请求权限，但你可以手动开启：</p>
+<ol style="padding-left: 22px;">
+  <li>打开 <strong>设置</strong></li>
+  <li>滚动找到 <strong>Tempuro</strong>（或搜索）</li>
+  <li>依次打开 <strong>相机</strong>、<strong>照片</strong>、<strong>通知</strong> 开关</li>
+</ol>
+
+<h2>🔧 遇到问题怎么办？</h2>
+<p>试试这几步，大多数问题都能解决：</p>
+<ol style="padding-left: 22px;">
+  <li><strong>完全退出再打开</strong>：双击 Home（或从屏幕底部上滑），把 Tempuro 卡片上滑关掉，再打开。</li>
+  <li><strong>检查 iCloud 状态</strong>：iOS 设置 → Apple ID → iCloud，确认 iCloud 账户登录正常、网络通畅。Pro 同步失败时尤为关键。</li>
+  <li><strong>重启设备</strong>：简单粗暴但有效，尤其对通知调度失效、Widget 不同步这类问题。</li>
+  <li><strong>卸载重装</strong>：<strong>注意会删除所有本地数据</strong>。卸载前请先做一次 JSON 备份。重装后如有 Pro 订阅，打开 App 会自动恢复权益（可能需要几秒钟）。</li>
+  <li><strong>联系我们</strong>：以上都不解决时，App 内"设置 → 反馈与支持"最方便，或直接发邮件。请附上你遇到问题时 iOS 版本、Tempuro 版本（设置页底部"关于"里能看到）和复现步骤。</li>
+</ol>
 
 <div class="divider"></div>
 
@@ -51,14 +93,54 @@
 <p>Pro features: iCloud cross-device sync, unlimited items, advanced category customization.</p>
 
 <h3>How do I cancel my subscription?</h3>
-<p>iOS Settings → Apple ID → Subscriptions → Tempuro Pro → Cancel.</p>
+<p>iOS Settings → Apple ID → Subscriptions → Tempuro Pro → Cancel. Pro features remain active until the end of the current billing cycle.</p>
 
-<h3>Where is my data stored?</h3>
-<p>All data is stored locally on your device. Pro users can enable iCloud sync. Manual JSON backup is available in Settings → Backup & Sync.</p>
+<h3>Where is my data stored? Will uninstalling the app delete it?</h3>
+<p>All data is stored locally on your device by default. Pro users can enable CloudKit sync to their own iCloud account. <strong>Uninstalling the app removes all local data</strong> but does not delete your iCloud copy.</p>
 
 <h3>Does Tempuro support iPhone Duo?</h3>
 <p>Yes! Tempuro adapts to both the inner and outer displays of iPhone Duo, adjusting layout automatically when folding/unfolding.</p>
 
+<div class="divider"></div>
+
+<h2>🗑️ How do I delete my data?</h2>
+<ul>
+  <li><strong>Delete a single item</strong>: Open the item detail page, tap the trash icon in the top-left.</li>
+  <li><strong>Delete everything</strong>: Settings → Reset → Reset All Data. This removes all items, categories, and locations and cannot be undone.</li>
+  <li><strong>Delete backup files</strong>: Find the .tempurobackup file you exported in the Files app and delete it manually.</li>
+  <li><strong>Delete iCloud sync data (Pro)</strong>: iOS Settings → Apple ID → iCloud → Apps Using CloudKit → Tempuro → Delete.</li>
+</ul>
+
+<h2>💾 Backup format</h2>
+<p>Tempuro offers two export options:</p>
+<ul>
+  <li><strong>JSON (.tempurobackup)</strong>: Full data including photos (base64-encoded), notes, storage location, and categories. Single file limit: 200 MB.</li>
+  <li><strong>CSV</strong>: Good for importing into Excel or Numbers. Does not include photos — only core fields (name, expiry date, quantity, category, notes).</li>
+</ul>
+
+<div class="warn">
+  ⚠️ <strong>Security note</strong>: Both backups are <strong>unencrypted plaintext</strong>. The JSON backup contains item photos and exact storage locations — only share with trusted parties.
+</div>
+
+<h2>🔐 I accidentally denied camera/photo/notification permissions. How do I re-enable them?</h2>
+<p>iOS won't re-prompt inside the app, but you can turn them back on manually:</p>
+<ol style="padding-left: 22px;">
+  <li>Open <strong>Settings</strong></li>
+  <li>Scroll to find <strong>Tempuro</strong> (or search)</li>
+  <li>Toggle on <strong>Camera</strong>, <strong>Photos</strong>, and <strong>Notifications</strong></li>
+</ol>
+
+<h2>🔧 Troubleshooting</h2>
+<p>Most issues resolve with these steps:</p>
+<ol style="padding-left: 22px;">
+  <li><strong>Fully quit and reopen</strong>: Double-tap Home (or swipe up from the bottom), flick the Tempuro card away, then reopen.</li>
+  <li><strong>Check iCloud</strong>: iOS Settings → Apple ID → iCloud. Confirm you're signed in and have network access. Critical for Pro sync failures.</li>
+  <li><strong>Restart your device</strong>: Simple but effective, especially for broken notification schedules or Widget desync.</li>
+  <li><strong>Uninstall and reinstall</strong>: <strong>WARNING: this deletes all local data.</strong> Export a JSON backup first. If you have an active Pro subscription, relaunching the app restores it automatically (may take a few seconds).</li>
+  <li><strong>Contact us</strong>: Use the in-app feedback path at Settings → Feedback & Support, or email directly. Please include your iOS version, Tempuro version (shown under Settings → About), and steps to reproduce.</li>
+</ol>
+
+<p class="icp">ICP Filing: 京ICP备2026082294号-1A</p>
 <footer>© 2026 Tempuro · All rights reserved</footer>
 </body>
 </html>

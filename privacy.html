@@ -15,26 +15,34 @@
   li { font-size: 15px; color: #3a3a3c; margin-bottom: 6px; }
   .divider { border-top: 1px solid #e5e5ea; margin: 40px 0; }
   footer { color: #8e8e93; font-size: 13px; text-align: center; margin-top: 60px; }
+  .icp { color: #8e8e93; font-size: 12px; text-align: center; margin-top: 8px; }
+  .warn { color: #ff3b30; font-size: 13px; margin-top: 4px; }
 </style>
 </head>
 <body>
 
 <h1>Tempuro 隐私政策 <span class="badge">Local First</span></h1>
-<p class="date">最后更新 / Last Updated: 2026-11-10</p>
+<p class="date">最后更新 / Last Updated: 2026-11-26</p>
 
 <h2>📱 我们收集什么数据？</h2>
-<p><strong>什么都不收集。</strong> Tempuro 是一款本地优先（Local First）的物品保质期管理 App。你创建的所有数据（物品名称、到期日期、照片、位置、分类等）都存储在你的设备上，不会发送到任何服务器。</p>
+<p><strong>什么都不收集。</strong> Tempuro 是一款本地优先（Local First）的物品保质期管理 App。你创建的所有数据（物品名称、到期日期、照片、位置、分类等）都存储在你的设备上，不会发送到任何服务器。<strong>开发者的服务器不接触任何用户数据。</strong></p>
+
+<h2>🔐 我们使用哪些 iOS 权限？</h2>
+<p>Tempuro 在你主动触发时才会请求以下系统权限：</p>
+<ul>
+  <li><strong>相机</strong>：仅用于拍摄物品包装，配合 Vision OCR 识别生产日期、保质期和品名。照片始终存储在本地，不会上传。</li>
+  <li><strong>照片图库</strong>：仅在你从图库选照片导入物品时使用，照片同样仅存本地。</li>
+  <li><strong>通知</strong>：仅在你同意后发送到期提醒。通知计划完全由本地 UserNotifications 框架创建和触发，不会经过任何服务器。</li>
+</ul>
+<p>你可以随时在 iOS 设置 → 隐私与安全 中撤销以上任一权限。</p>
 
 <h2>☁️ iCloud 同步（Pro 功能）</h2>
-<p>如果您选择订阅 Tempuro Pro，App 会通过 Apple CloudKit 在您自己的 iCloud 账户中同步数据。这意味着：</p>
+<p>如果你选择订阅 Tempuro Pro，App 会通过 Apple CloudKit 在你自己的 iCloud 账户中同步数据。这意味着：</p>
 <ul>
   <li>数据由 Apple 托管，遵循 <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple 隐私政策</a></li>
-  <li>开发者无法访问您的 iCloud 数据</li>
-  <li>您随时可以在 iCloud 设置中关闭 CloudKit 同步</li>
+  <li>开发者无法访问你的 iCloud 数据</li>
+  <li>你随时可以在 iCloud 设置中关闭 CloudKit 同步</li>
 </ul>
-
-<h2>🔔 通知</h2>
-<p>App 使用 Apple 的 UserNotifications 框架发送到期提醒。通知计划在本地创建和触发，不会经过我们的服务器。</p>
 
 <h2>📊 分析</h2>
 <p>Tempuro 不包含任何第三方分析 SDK（如 Firebase、Segment、Amplitude 等）。我们不知道你如何使用这个 App。</p>
@@ -42,12 +50,33 @@
 <h2>🛒 订阅</h2>
 <p>Tempuro Pro 订阅通过 Apple App Store 处理。Apple 会收集必要的交易信息（如订单号、交易状态）用于计费和订阅管理，详见 <a href="https://www.apple.com/legal/privacy/data/en/app-store/" target="_blank">App Store 隐私说明</a>。</p>
 
+<h2>🗑️ 数据保留与删除</h2>
+<ul>
+  <li>所有创建的数据永久保留在你的设备上，直到你手动删除。卸载 App 会一并删除本地数据。</li>
+  <li>删除单个物品：在物品详情页点左上角垃圾桶图标。</li>
+  <li>清空所有数据：设置 → 重置 → 重置所有数据。</li>
+  <li>Pro 用户的 iCloud 同步数据：关闭 CloudKit 同步或撤销订阅后，数据仍可在本机使用；彻底删除可在 iCloud 设置中移除 Tempuro 容器。</li>
+  <li>App 内导出的 JSON 备份文件是<strong>未加密的明文</strong>，包含所有物品照片、备注和存放位置。删除该文件即可彻底清除备份数据。</li>
+</ul>
+
+<h2>👶 儿童隐私</h2>
+<p>Tempuro 不面向 13 岁以下的儿童（COPPA），我们不会有意收集儿童个人信息。App Store 年龄分级为 4+，但我们不对儿童的使用行为承担任何监督责任。</p>
+
 <div class="divider"></div>
 
 <h2 style="font-size:20px;">English</h2>
 
 <h2>📱 What data do we collect?</h2>
-<p><strong>Nothing.</strong> Tempuro is a Local-First inventory and expiry tracker. All data you create — item names, expiry dates, photos, locations, categories — stays on your device. Nothing is sent to any server.</p>
+<p><strong>Nothing.</strong> Tempuro is a Local-First inventory and expiry tracker. All data you create — item names, expiry dates, photos, locations, categories — stays on your device. Nothing is sent to any server. <strong>Our servers never touch any user data.</strong></p>
+
+<h2>🔐 Which iOS permissions do we use?</h2>
+<p>Tempuro requests the following system permissions only when you actively trigger them:</p>
+<ul>
+  <li><strong>Camera</strong>: Only for scanning item packaging with Vision OCR to recognize production dates, shelf life, and product names. Photos stay on your device and are never uploaded.</li>
+  <li><strong>Photo Library</strong>: Only when you pick a photo from your library to attach to an item. Photos also stay local.</li>
+  <li><strong>Notifications</strong>: Only sends expiry reminders after you consent. Notification schedules are created and triggered entirely by the local UserNotifications framework — no server involved.</li>
+</ul>
+<p>You can revoke any of these permissions at any time in iOS Settings → Privacy & Security.</p>
 
 <h2>☁️ iCloud Sync (Pro Feature)</h2>
 <p>If you subscribe to Tempuro Pro, the app syncs data through Apple CloudKit to your own iCloud account. This means:</p>
@@ -57,20 +86,36 @@
   <li>You can disable CloudKit sync at any time in your iCloud settings</li>
 </ul>
 
-<h2>🔔 Notifications</h2>
-<p>The app uses Apple's UserNotifications framework for expiry reminders. Notification schedules are created and triggered locally on your device — no server involved.</p>
-
 <h2>📊 Analytics</h2>
 <p>Tempuro does not include any third-party analytics SDKs (Firebase, Segment, Amplitude, etc.). We have no visibility into how you use the app.</p>
 
 <h2>🛒 Subscriptions</h2>
 <p>Tempuro Pro subscriptions are processed through Apple App Store. Apple collects necessary transaction information (order ID, transaction status) for billing and subscription management. See <a href="https://www.apple.com/legal/privacy/data/en/app-store/" target="_blank">App Store Privacy</a>.</p>
 
+<h2>🗑️ Data retention and deletion</h2>
+<ul>
+  <li>All created data is stored on your device indefinitely until you manually delete it. Uninstalling the app removes all local data.</li>
+  <li>Delete a single item: tap the trash icon in the item detail page.</li>
+  <li>Clear everything: Settings → Reset → Reset All Data.</li>
+  <li>Pro iCloud sync data: disabling CloudKit sync or unsubscribing leaves your data usable locally; to fully remove, delete the Tempuro container in your iCloud settings.</li>
+  <li>Exported JSON backup files are <strong>unencrypted plaintext</strong> containing item photos, notes, and locations. Delete the file to erase the backup.</li>
+</ul>
+
+<h2>👶 Children's Privacy (COPPA)</h2>
+<p>Tempuro is not directed to children under 13. We do not knowingly collect personal information from children. The App Store age rating is 4+, but we assume no responsibility for supervising children's use of the app.</p>
+
+<div class="divider"></div>
+
+<h2>📝 政策更新 / Updates to this Policy</h2>
+<p>本隐私政策可能会不定期更新。重大变更（如新增数据收集类型、变更数据存储方式）会在 App 内弹出通知，并在本页面更新最后更新日期。建议定期查看本政策。</p>
+<p>We may update this policy from time to time. Material changes — such as new data collection or altered storage — will be announced via an in-app notice, and the "Last Updated" date on this page will be revised accordingly. Please check back periodically.</p>
+
 <div class="divider"></div>
 
 <h2>📧 联系我们 / Contact Us</h2>
-<p>如果您对本隐私政策有任何疑问，请通过 App 内"设置 → 反馈与支持"联系我们，或发送邮件至支持邮箱。</p>
+<p>如果您对本隐私政策有任何疑问，请通过 App 内"设置 → 反馈与支持"联系我们，或发送邮件至 <a href="mailto:id3unx@gmail.com">id3unx@gmail.com</a>（工作日 48 小时内回复）。</p>
 
+<p class="icp">ICP 备案号：京ICP备2026082294号-1A</p>
 <footer>© 2026 Tempuro · All rights reserved</footer>
 </body>
 </html>
